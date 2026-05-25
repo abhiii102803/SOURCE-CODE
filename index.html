@@ -15,6 +15,11 @@
       box-sizing:border-box;
     }
 
+    html{
+      scroll-behavior:smooth;
+      scroll-padding-top:110px;
+    }
+
     body{
       font-family:'Inter',sans-serif;
       background:#f8f5ef;
@@ -43,6 +48,7 @@
       display:flex;
       justify-content:space-between;
       align-items:center;
+      gap:20px;
       padding:25px 0;
     }
 
@@ -50,12 +56,21 @@
       font-size:34px;
       color:#4b5b38;
       font-weight:700;
+      flex-shrink:0;
     }
 
     .nav-links{
       display:flex;
+      justify-content:flex-end;
+      align-items:center;
       gap:30px;
       font-size:15px;
+      flex-wrap:wrap;
+    }
+
+    .nav-links a{
+      padding:6px 2px;
+      border-radius:999px;
     }
 
     .nav-links a:hover{
@@ -71,6 +86,7 @@
       justify-content:space-between;
       gap:50px;
       padding:50px 0;
+      scroll-margin-top:110px;
     }
 
     .hero-text{
@@ -201,6 +217,7 @@
       grid-template-columns:1fr 1fr;
       gap:50px;
       box-shadow:0 10px 30px rgba(0,0,0,0.05);
+      scroll-margin-top:110px;
     }
 
     .science h2{
@@ -280,6 +297,7 @@
       border-radius:30px;
       text-align:center;
       box-shadow:0 10px 30px rgba(0,0,0,0.05);
+      scroll-margin-top:110px;
     }
 
     .before-after img{
@@ -351,23 +369,143 @@
     }
 
     @media(max-width:900px){
+      .container{
+        width:92%;
+      }
 
-      .hero{
+      nav{
         flex-direction:column;
+        gap:14px;
+        padding:20px 0 10px;
+        align-items:center;
+        justify-content:center;
+      }
+
+      .logo{
+        font-size:30px;
         text-align:center;
       }
 
+      .nav-links{
+        width:100%;
+        justify-content:center;
+        gap:12px 18px;
+        font-size:14px;
+        text-align:center;
+      }
+
+      .nav-links a{
+        min-width:72px;
+        text-align:center;
+      }
+
+      .hero{
+        min-height:auto;
+        flex-direction:column;
+        text-align:center;
+        gap:28px;
+        padding:24px 0 30px;
+      }
+
       .hero-text h1{
-        font-size:55px;
+        font-size:clamp(2.4rem, 8vw, 3.5rem);
+        line-height:0.95;
+      }
+
+      .hero-text p{
+        font-size:16px;
+        margin:0 auto 24px;
+      }
+
+      .btns{
+        justify-content:center;
+      }
+
+      .btn{
+        width:100%;
+        max-width:280px;
+      }
+
+      .hero-image img{
+        width:100%;
+        max-width:360px;
+      }
+
+      .trust{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;
+        margin:30px 0;
+      }
+
+      .trust-card{
+        padding:18px 14px;
+      }
+
+      .trust-card h3{
+        font-size:16px;
+      }
+
+      .section-title{
+        margin:60px 0 28px;
+      }
+
+      .section-title h2{
+        font-size:clamp(2rem, 6vw, 2.6rem);
+        line-height:1.05;
+      }
+
+      .benefits,
+      .products,
+      .testimonials{
+        grid-template-columns:1fr;
       }
 
       .science{
         grid-template-columns:1fr;
-        padding:35px;
+        padding:28px 20px;
+        gap:24px;
       }
 
-      .section-title h2{
-        font-size:42px;
+      .science h2{
+        font-size:clamp(2rem, 6vw, 2.6rem);
+      }
+
+      .ingredient-list{
+        grid-template-columns:1fr;
+      }
+
+      .product-card img{
+        height:220px;
+      }
+
+      .product-content{
+        padding:22px;
+      }
+
+      .product-buttons{
+        gap:10px;
+      }
+
+      .before-after{
+        margin-top:70px;
+        padding:28px 18px;
+      }
+
+      .before-after img{
+        margin-top:20px;
+      }
+
+      .faq-item{
+        padding:20px;
+      }
+
+      footer{
+        padding:50px 0;
+      }
+
+      .footer-grid{
+        grid-template-columns:1fr;
+        gap:28px;
       }
     }
 
@@ -382,17 +520,17 @@
       <div class="logo">SourceCode</div>
 
       <div class="nav-links">
-        <a href="#">Home</a>
-        <a href="#">Shop</a>
-        <a href="#">Science</a>
-        <a href="#">About</a>
-        <a href="#">Contact</a>
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#science">Science</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </div>
     </nav>
 
     <!-- HERO -->
 
-    <section class="hero">
+    <section class="hero" id="home">
 
       <div class="hero-text">
         <h1>Where Ayurveda Meets Chemistry</h1>
@@ -477,7 +615,7 @@
 
     <!-- SCIENCE -->
 
-    <section class="science">
+    <section class="science" id="science">
 
       <div>
         <h2>Rooted in Ayurveda. Backed by Science.</h2>
@@ -517,7 +655,7 @@
 
     <!-- PRODUCTS -->
 
-    <div class="section-title">
+    <div class="section-title" id="shop">
       <h2>Premium Haircare Collection</h2>
     </div>
 
@@ -575,7 +713,7 @@
 
     <!-- BEFORE AFTER -->
 
-    <section class="before-after">
+    <section class="before-after" id="about">
 
       <h2 class="section-title">Real Results. Real Transformation.</h2>
 
@@ -643,7 +781,7 @@
 
   <footer>
 
-    <div class="container footer-grid">
+    <div class="container footer-grid" id="contact">
 
       <div>
         <h3>SourceCode</h3>
@@ -664,17 +802,7 @@
         <h3>Quick Links</h3>
 
         <p>Instagram</p>
-        <p>Privacy Policy</p>
-        <p>Terms & Conditions</p>
       </div>
-
-      <div>
-        <h3>Stay Updated</h3>
-
-        <input type="email" placeholder="Enter your email">
-      </div>
-
-    </div>
 
   </footer>
 
